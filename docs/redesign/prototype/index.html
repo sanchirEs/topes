@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Топ Электро Сигнал</title>
-<meta name="claude:search" content="Homepage prototype for Топ Электро Сигнал (topes.mn), a Mongolian fire alarm, intercom and electrical company. A yellow signal wire travels through five scroll scenes: smoke detector, control panels, siren, extinguisher and exit door. The door opens to a searchable catalog of 133 products with prices and a quote list. Black, yellow and white.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Golos+Text:wght@400;500;600&display=swap">
+<meta name="claude:search" content="Homepage prototype for Топ Электро Сигнал (topes.mn), a Mongolian fire alarm, intercom and electrical company. The visitor presses a fire alarm call point and a yellow signal wire runs through five scroll scenes: smoke detector, control panels, siren, extinguisher and exit door. Then a room that fits itself with equipment and a running total, and a catalog built as a control panel with one lamp for each of 133 products, plus a quote list. Black, yellow and white.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Golos+Text:wght@400;500;600&family=Handjet:wght@600&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 <header><a href="#top" class="logo"><img src="logo.png" alt="Топ Электро Сигнал ХХК" width="52" height="53"></a>
-<nav><a href="#catalog">Бүтээгдэхүүн</a><a href="#services">Үйлчилгээ</a><a href="#contact">Холбоо барих</a></nav>
+<nav><a href="#catalog">Бүтээгдэхүүн</a><a href="#room">Өрөөгөө хамгаал</a><a href="#services">Үйлчилгээ</a><a href="#contact">Холбоо барих</a></nav>
 <button id="openlist" class="listbtn">Үнийн санал <b id="count">0</b></button></header>
 <div id="rail" aria-hidden="true"></div>
 <main id="top">
-<section class="stage" id="s1" style="--h:230"><div class="pin">
+<section class="stage" id="s0" style="--h:150"><div class="pin">
+  <div class="flood"></div><svg class="wire"></svg>
+  <svg class="rays" viewBox="-500 -500 1000 1000" fill="none" aria-hidden="true"></svg>
+  <h1>ТОП<br>ЭЛЕКТРО<br>СИГНАЛ</h1>
+  <button id="fire" aria-pressed="false"><span class="cp"><img src="c/673.webp" alt=""><i class="plate"></i><i class="lamp"></i></span><span class="say" id="firesay">Гал гарлаа гэж бодъё. Дарна уу.</span></button>
+  <p class="intro">Бид барилгын цахилгаан, холбоо дохиолол, автоматжуулалт, угсралтын дараах засвар үйлчилгээний цогц шийдлийг санал болгож байна.</p>
+</div></section>
+
+<section class="stage" id="s1" style="--h:180"><div class="pin">
   <svg class="wire"></svg>
   <div class="det"><svg class="rings" viewBox="-250 -250 500 500" fill="none" aria-hidden="true"><g class="r1"><circle r="205" pathLength="360" stroke-dasharray="46 74"/></g><g class="r2"><circle r="205" pathLength="360" stroke-dasharray="46 74"/></g><circle class="pulse" r="205"/><circle class="pulse b" r="205"/></svg>
   <div class="prod"><img src="c/672.webp" alt="Утаа мэдрэгч С2000-ИП-02-02"><i class="lit"></i><i class="led"></i></div></div>
   <div class="smoke"></div>
-  <h1>ТОП<br>ЭЛЕКТРО<br><span>СИГНАЛ</span></h1>
-  <p class="intro">Бид барилгын цахилгаан, холбоо дохиолол, автоматжуулалт, угсралтын дараах засвар үйлчилгээний цогц шийдлийг санал болгож байна.</p>
   <div class="copy"><h2>Мэдэрнэ</h2><p>Утаа, дулаан, дөл, хий, ус. Мэдрэгч хамгийн түрүүнд мэднэ.</p><button data-go="detect">Мэдрэгч үзэх</button></div>
 </div></section>
 
@@ -45,10 +51,18 @@
   <button id="exit"><img src="c/624.webp" alt="Гарах товч"><span>Дарж хаалгыг нээнэ үү</span></button>
 </div></section>
 
+<section id="room" aria-labelledby="ask">
+  <div class="view"><div class="photo" id="photo"></div></div>
+  <div class="ask"><div><h2 id="ask"></h2><div class="places" id="places" role="group" aria-label="Байрны төрөл"></div></div>
+  <div class="sum"><p id="kitn"></p><strong id="kitsum" aria-hidden="true"></strong><span class="sr" id="kitlive" role="status"></span><button id="addkit">Багцыг жагсаалтад нэмэх</button></div></div>
+  <ul id="kit"></ul><p class="note">Жишээ багц. Яг хэрэгтэй тоног төхөөрөмжөө 7717 4532 дугаараар лавлана уу.</p>
+</section>
+
 <section id="catalog"><div class="wrap">
-  <div class="head"><h2>Каталог</h2><label for="q">Нэр эсвэл загвараар хайх<input id="q" type="search" placeholder="С2000, Тунгус, домофон" autocomplete="off"></label></div>
+  <h2>Каталог</h2>
+  <div class="lcd" id="lcd"><label for="q">Хайх:</label><input id="q" type="search" placeholder="С2000, Тунгус" autocomplete="off" aria-label="Нэр эсвэл загвараар хайх"><p id="found" aria-live="polite"></p><p id="peek" class="peek" aria-hidden="true"></p></div>
   <div class="chips scroll" id="chips" role="group" aria-label="Ангилал"></div>
-  <p id="found" aria-live="polite"></p>
+  <div class="boardwrap"><svg id="links" aria-hidden="true"></svg><div id="board" aria-hidden="true"></div></div>
   <div id="grid"></div><button id="more">Бусдыг харах</button>
 </div></section>
 
