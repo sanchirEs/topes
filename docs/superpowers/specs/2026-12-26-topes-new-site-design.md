@@ -1,6 +1,6 @@
 # Topes: new site and dashboard, design
 
-Date: 2026-12-26. Status: waiting for approval.
+Date: 2026-12-26. Status: approved 2026-12-26.
 Look and behavior reference: `docs/redesign/prototype/`. Content reference: `docs/redesign/content-and-colors.md`.
 
 ## What we are building, and why
