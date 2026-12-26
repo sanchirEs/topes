@@ -37,29 +37,35 @@ A was picked in conversation, together with "small dashboard" and "save all data
 
 ### Hosting
 
-Proposed: Cloudflare's free plan. Vercel was the first idea, but its terms limit the free plan to personal or
-non-commercial use, and this is a company site. Cloudflare's agreement has no such limit. For free services it forbids
-collecting card data, which we do not do.
+Vercel, chosen by the owner, who already runs other projects there.
+
+Known risk, accepted by that choice: Vercel's terms allow the free Hobby plan only for "personal or non-commercial use", and let
+Vercel remove a Hobby project without notice. This is a company site. The Pro plan ($20 a month when checked) removes the risk.
+Which plan the account is on is not confirmed.
+
+To keep that risk small, the public site is plain files with nothing that only works on Vercel. If the project is ever paused, the
+same files go to another host and only the `www` record changes. The dashboard would need its three server functions moved too.
 
 | Free limit | What we need |
 |---|---|
-| 500 builds a month | One for each published change |
-| 20,000 files a site | Under 1,000 |
-| 100,000 dashboard requests a day | A few hundred |
+| 100 deployments a day | One for each publish |
+| 100 GB of traffic a month | About 50,000 full visits at 2 MB each |
+| 1,000,000 function calls a month | A few thousand, from the dashboard only |
+| 4.5 MB for each upload | Photos are shrunk to under 1 MB first |
 
-Checked on 2026-12-26: Pages limits, Pages custom domains, Workers limits, Access for `workers.dev`, and the self-serve agreement.
+Checked on 2026-12-26 in Vercel's terms and docs.
 
 ## The parts
 
 ```
- owner ── login by email code ──> dashboard ── saves ──> private GitHub repo
+ owner ── login with Google ──> dashboard ── saves ──> private GitHub repo
                                                              │ rebuild, 1 to 2 minutes
  visitor <──────────── www.topes.mn, plain files <───────────┘
 ```
 
 1. **Repository.** New and private. This one is public and holds the old code. The old one stays as an archive.
 2. **Public site.** Built with Astro into plain HTML, CSS and a little JavaScript. No server code runs for visitors.
-3. **Dashboard.** A separate small Cloudflare Worker on its own address. It is not linked from the public site.
+3. **Dashboard.** At `/admin` in the same Vercel project, with a few small server functions. It is not linked from the public site and is hidden from search engines.
 4. **Data files** in the repository:
    - `data/products.json`: id, name, description, price, unit, step (detector, control, alarm...), category, photo, shown or hidden, order
    - `data/categories.json`, `data/kits.json`, `data/site.json` (phones, address, email, Facebook, hours)
@@ -126,7 +132,7 @@ In Mongolian, and usable on a phone.
 4. **History.** Who changed what and when, with undo.
 
 How it behaves:
-- **Login.** Only listed email addresses, with a one-time code sent by email (Cloudflare Access, free for up to 50 people). No passwords to steal and no GitHub accounts.
+- **Login.** Google sign-in, for listed email addresses only. The server checks the list on every request. No passwords to store and no GitHub accounts. Vercel has no free email-code login like the first draft used.
 - **Publish.** Changes collect as a draft, then one button publishes them together. The screen shows "publishing", then "live", or what went wrong.
 - **Two people editing.** If someone else published first, the dashboard says so, shows the difference and keeps your draft. It never overwrites silently.
 - **Checks before saving.** Name present, price a whole number above 0, photo a real image, category exists. A price change over 50% asks "are you sure?".
@@ -134,11 +140,13 @@ How it behaves:
 - **Hiding, not deleting.** A hidden product leaves the site, and its old link goes to its category.
 - **A failed build changes nothing.** The last good version stays online, and the dashboard shows the failure.
 
-The dashboard's key to GitHub covers only the new repository, is stored as a Cloudflare secret and never reaches the browser.
+The dashboard's key to GitHub covers only the new repository, is stored as a Vercel secret and never reaches the browser.
+On the free plan Vercel only deploys commits made by the account owner, so every publish is saved under the owner's GitHub identity. The editor's
+email goes in the commit message, which is where History reads it from.
 
 ## Going live
 
-1. Build on a private preview address. The owner checks it on a real phone.
+1. Build on a Vercel preview address, hidden from search engines. The owner checks it on a real phone.
 2. Export the old database one last time and keep it outside any public repository.
 3. Compare all prices with the live site again, on the day.
 4. Change only the `www` record at the current domain provider (dns.mn). The rest of the domain stays where it is, so **email is not touched**.
@@ -174,7 +182,8 @@ Blocks launch:
 | Do prices include VAT? | Saved VAT amounts contradict each other: 55 of 133 fit "included" | The site says nothing about VAT |
 | Are cable prices for one metre? | Four cables cost 990 to 4,950₮ with no unit | Those four show no unit |
 | New photos for five products | They carry other shops' marks: 663, 680, 682, 683, 696 | Those five show a plain drawing |
-| Emails of the people who edit | For the login list | Only the owner's |
+| Google emails of the people who edit | For the login list | Only the owner's |
+| The Vercel plan: Hobby or Pro | Decides if the site can be removed without notice | We build the same way on either |
 | Access to the dns.mn account | To change the `www` record | The site stays on the preview address |
 
 Can come later: whether "90 projects, 35 engineers, 18 years" is right (left out until confirmed), whether HIKVISION returns
@@ -182,9 +191,8 @@ Can come later: whether "90 projects, 35 engineers, 18 years" is right (left out
 
 ## Decisions made here, to correct if wrong
 
-- Cloudflare instead of Vercel.
 - A new private repository.
 - Astro for the site.
 - Quote lists go out by email, share, copy or phone, with no form that stores data.
 - No product questions at launch.
-- The dashboard login setup asks for a payment card on file, even on the free plan. Cloudflare says it is not charged. If that is not acceptable, login goes through GitHub accounts instead.
+- Google sign-in for the dashboard.
