@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Топ Электро Сигнал</title>
+<meta name="claude:search" content="Homepage prototype for Топ Электро Сигнал (topes.mn), a Mongolian fire alarm, intercom and electrical company. A yellow signal wire travels through five scroll scenes: smoke detector, control panels, siren, extinguisher and exit door. The door opens to a searchable catalog of 133 products with prices and a quote list. Black, yellow and white.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a href="#top" class="logo"><img src="logo.png" alt="Топ Электро Сигнал ХХК" width="52" height="53"></a>
+<nav><a href="#catalog">Бүтээгдэхүүн</a><a href="#services">Үйлчилгээ</a><a href="#contact">Холбоо барих</a></nav>
+<button id="openlist" class="listbtn">Үнийн санал <b id="count">0</b></button></header>
+<div id="rail" aria-hidden="true"></div>
+<main id="top">
+<section class="stage" id="s1" style="--h:230"><div class="pin">
+  <svg class="wire"></svg>
+  <div class="det"><svg class="rings" viewBox="-250 -250 500 500" fill="none" aria-hidden="true"><g class="r1"><circle r="205" pathLength="360" stroke-dasharray="46 74"/></g><g class="r2"><circle r="205" pathLength="360" stroke-dasharray="46 74"/></g><circle class="pulse" r="205"/><circle class="pulse b" r="205"/></svg>
+  <div class="prod"><img src="c/672.webp" alt="Утаа мэдрэгч С2000-ИП-02-02"><i class="lit"></i><i class="led"></i></div></div>
+  <div class="smoke"></div>
+  <h1>ТОП<br>ЭЛЕКТРО<br><span>СИГНАЛ</span></h1>
+  <p class="intro">Бид барилгын цахилгаан, холбоо дохиолол, автоматжуулалт, угсралтын дараах засвар үйлчилгээний цогц шийдлийг санал болгож байна.</p>
+  <div class="copy"><h2>Мэдэрнэ</h2><p>Утаа, дулаан, дөл, хий, ус. Мэдрэгч хамгийн түрүүнд мэднэ.</p><button data-go="detect">Мэдрэгч үзэх</button></div>
+</div></section>
+
+<section class="stage" id="s2" style="--h:210"><div class="pin"><svg class="wire"></svg>
+  <div class="panels"><img src="c/661.webp" alt="Сигнал-10"><img src="c/658.webp" alt="С2000-БКИ"><img src="c/656.webp" alt="С2000М удирдлагын самбар"><img src="c/654.webp" alt="Гранд Магистр-30"><img src="c/666.webp" alt="С2000-Ethernet"></div>
+  <div class="copy"><h2>Удирдана</h2><p>Самбар дохиог хүлээн авч, аль өрөөнд юу болсныг дэлгэцэд харуулна.</p><button data-go="control">Самбар үзэх</button></div>
+</div></section>
+
+<section class="stage" id="s3" style="--h:190"><div class="pin"><svg class="wire"></svg>
+  <svg class="waves" viewBox="-500 -500 1000 1000" fill="none" aria-hidden="true"></svg>
+  <strong class="big" aria-hidden="true">ДОХИОЛНО</strong>
+  <img class="siren" src="c/645.webp" alt="Дуут дохио S-40">
+  <div class="copy"><h2>Дохиолно</h2><p>Дуут дохио, чанга яригч барилга даяар нэгэн зэрэг мэдэгдэнэ.</p><div class="row"><button data-go="alarm">Дуут дохио үзэх</button><button id="sound" class="ghost">Дуугаргах</button></div></div>
+</div></section>
+
+<section class="stage" id="s4" style="--h:220"><div class="pin"><svg class="wire"></svg>
+  <div class="pods"><img src="c/692.webp" alt="Тунгус-4"><img src="c/693.webp" alt="Тунгус-6И"><img src="c/694.webp" alt="Тунгус-9"></div>
+  <div class="powder"></div>
+  <div class="copy"><h2>Унтраана</h2><p>Автомат галын хор таазнаас нунтаг цацаж, галыг өөрөө унтраана.</p><button data-go="kill">Галын хор үзэх</button></div>
+  <div class="white"></div>
+</div></section>
+
+<section class="stage" id="s5" style="--h:200"><div class="pin">
+  <div class="beyond"><b>133</b><span>бүтээгдэхүүн, бодит үнэтэй</span></div>
+  <div class="door l"><h2>Гар</h2></div><div class="door r"><h2>гана</h2></div>
+  <svg class="wire"></svg>
+  <button id="exit"><img src="c/624.webp" alt="Гарах товч"><span>Дарж хаалгыг нээнэ үү</span></button>
+</div></section>
+
+<section id="catalog"><div class="wrap">
+  <div class="head"><h2>Каталог</h2><label for="q">Нэр эсвэл загвараар хайх<input id="q" type="search" placeholder="С2000, Тунгус, домофон" autocomplete="off"></label></div>
+  <div class="chips scroll" id="chips" role="group" aria-label="Ангилал"></div>
+  <p id="found" aria-live="polite"></p>
+  <div id="grid"></div><button id="more">Бусдыг харах</button>
+</div></section>
+
+<section id="services"><div class="wrap"><h2>Худалдаад зогсохгүй,<br>угсарч, засаж өгнө.</h2>
+  <dl><div><dt>Цахилгаан, холбоо дохиоллын цогц үйлчилгээ</dt><dd>Барилгын цахилгаан, холбоо дохиолол, автоматжуулалт</dd></div>
+  <div><dt>Тоног төхөөрөмжийн худалдаа</dt><dd>Дохиолол, домофоны тоног төхөөрөмжийн худалдаа</dd></div>
+  <div><dt>Гэмтэл шалгах, засвар, үйлчилгээ</dt><dd>Угсралтын дараах гэмтэл шалгах, засвар үйлчилгээ</dd></div>
+  <div><dt>Зөвлөгөө сургалт</dt><dd>Тоног төхөөрөмжийн угсралт суурилуулалт тохиргооны зөвлөгөө, сургалт</dd></div></dl>
+</div></section>
+
+<footer id="contact"><div class="wrap"><h2>Яаралтай тусламж хэрэгтэй юу?</h2>
+  <a class="tel" href="tel:+97699114532">9911 4532</a>
+  <div class="cols"><p>Ажлын цагаар<br><a href="tel:+97677174532">7717 4532</a></p><p>И-мэйл<br><a href="mailto:info@topes.mn">info@topes.mn</a></p><p>Улаанбаатар хот, Баянгол дүүрэг, 16-р хороо, Амарсанаагийн гудамж, Гандан, 12В байр 14 тоот</p><p><a href="https://www.facebook.com/profile.php?id=100070263963581">Facebook</a></p></div>
+</div></footer>
+</main>
+<dialog id="list" aria-labelledby="lt"><div class="dh"><h2 id="lt">Үнийн санал</h2><button id="closelist" aria-label="Хаах">Хаах</button></div><div id="items"></div><div class="df"><p id="total"></p><button id="copy">Жагсаалт хуулах</button><p id="say" role="status"></p></div></dialog>
+<script src="data.js"></script><script src="app.js"></script></body></html>
